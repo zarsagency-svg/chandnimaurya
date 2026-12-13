@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { useState } from "react";
-import { FloralDivider, StarField } from "./Visuals";
+import { FloralDivider } from "./Visuals";
 
 export default function SurpriseGate({ onOpen, soundAvailable }: { onOpen: (withSound: boolean) => void; soundAvailable: boolean }) {
   const [withSound, setWithSound] = useState(true);
@@ -15,7 +15,7 @@ export default function SurpriseGate({ onOpen, soundAvailable }: { onOpen: (with
     >
       <div className="absolute inset-3 rounded-[2rem] border border-[#a7834b]/30 sm:inset-6" aria-hidden="true" />
       <div className="absolute inset-5 rounded-[1.6rem] border border-[#a7834b]/10 sm:inset-8" aria-hidden="true" />
-      <StarField count={18} className="opacity-20 invert" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.16]" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => (<span key={i} className="absolute rounded-full bg-[#8a6c4b]" style={{ left: `${(i * 43.7 + 9) % 100}%`, top: `${(i * 57.3 + 11) % 100}%`, width: i % 6 === 0 ? 2 : 1, height: i % 6 === 0 ? 2 : 1, opacity: 0.35 + (i % 4) * 0.15 }} />))}</div>
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-md text-center"

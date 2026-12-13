@@ -71,7 +71,7 @@ export default function Navigation({
               <button onClick={onToggleSound} className="flex h-10 items-center gap-2 rounded-full border border-white/10 bg-[#151020]/25 px-3 text-[#f3e7cf]/80 backdrop-blur-md transition hover:bg-white/10" aria-label={isPlaying ? "Pause moonlight melody" : "Play moonlight melody"} aria-pressed={isPlaying}>
                 {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
                 <span className="hidden text-[8px] font-semibold uppercase tracking-[0.18em] sm:inline">{isPlaying ? "Melody on" : "Melody off"}</span>
-                {isPlaying && <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">{[0, 1, 2].map((bar) => <motion.span key={bar} className="w-[2px] bg-[#e5c77f]" animate={reduce ? undefined : { height: [3, 11, 5, 9, 3] }} transition={{ duration: 1.2, delay: bar * 0.15, repeat: Infinity }} />)}</span>}
+                {isPlaying && <span className="flex h-3 items-center gap-[2px]" aria-hidden="true">{[0, 1, 2].map((bar) => <motion.span key={bar} className="h-3 w-[2px] origin-center bg-[#e5c77f]" animate={reduce ? undefined : { scaleY: [0.3, 1, 0.5, 0.85, 0.3] }} transition={{ duration: 1.2, delay: bar * 0.15, repeat: Infinity, ease: "easeInOut" }} />)}</span>}
               </button>
             )}
             <button ref={menuTriggerRef} onClick={() => setMenuOpen(true)} className="flex h-10 items-center gap-2 rounded-full border border-white/10 bg-[#151020]/25 px-3 text-[#f3e7cf]/80 backdrop-blur-md transition hover:bg-white/10" aria-label="Open chapter menu" aria-expanded={menuOpen}>

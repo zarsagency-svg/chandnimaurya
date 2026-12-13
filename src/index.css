@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   background: #100e1d;
+  scroll-padding-top: 84px;
 }
 
 body {

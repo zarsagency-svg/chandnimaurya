@@ -133,7 +133,7 @@ export default function Finale({ onNotify }: { onNotify: (message: string) => vo
             <p className="text-[9px] font-semibold uppercase tracking-[0.28em]">One last thing, best friend</p>
             <span className="h-px w-8 bg-[#d7b775]/50" />
           </div>
-          <h2 className="text-balance font-display text-[clamp(3.5rem,11vw,7.8rem)] leading-[0.87] tracking-[-0.045em] text-[#f7f0e5]">
+          <h2 className="text-balance font-display text-[clamp(2.9rem,10vw,7.8rem)] leading-[0.9] tracking-[-0.045em] text-[#f7f0e5]">
             In every version of life,<br /><em className="gold-text font-normal">I choose our friendship.</em>
           </h2>
           <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-[#c2b6c5] sm:text-base">Through new cities, busy weeks, terrible jokes, big dreams and all the growing up still left to do—I hope we never forget how lucky we are to have each other.</p>

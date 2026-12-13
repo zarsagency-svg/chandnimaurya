@@ -109,7 +109,7 @@ export function MoonlightMeaning() {
           className="relative h-[46vw] max-h-[520px] min-h-[250px] w-[46vw] max-w-[520px] min-w-[250px]"
           style={reduce ? { x: 0, y: 0, scale: 1.05 } : { x: moonX, y: moonY, scale: moonScale, rotate: moonRotate }}
         >
-          <div className="absolute -inset-[35%] rounded-full bg-[#ecd9a1]/10 blur-[60px]" />
+          <div className="absolute -inset-[22%] rounded-full bg-[#ecd9a1]/10 blur-2xl" />
           <div className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff5d5_0%,#e7d6aa_38%,#c4ad84_72%,#89785f_100%)] shadow-[inset_-25px_-20px_45px_rgba(75,58,49,.35),0_0_80px_rgba(237,216,161,.22)]">
             <span className="absolute left-[15%] top-[25%] h-[15%] w-[20%] rounded-full bg-[#9b896d]/15 blur-[2px]" />
             <span className="absolute bottom-[20%] left-[35%] h-[22%] w-[25%] rounded-full bg-[#9b896d]/15 blur-[3px]" />
@@ -133,24 +133,26 @@ export function MoonlightMeaning() {
         </div>
 
         <motion.div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={reduce ? { opacity: 0 } : { opacity: firstOpacity, y: firstY }}>
-          <div className="max-w-3xl">
+          <div className="relative max-w-3xl">
+            {/* Soft halo behind the copy so the giant moon never swallows the words. */}
+            <div className="pointer-events-none absolute -inset-x-8 -inset-y-12 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(12,10,24,.82),rgba(12,10,24,.45)_62%,transparent)] blur-md" aria-hidden="true" />
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">A small truth about your name</p>
-            <h2 className="font-display text-[clamp(3.8rem,14vw,8.5rem)] leading-[0.84] tracking-[-0.045em] text-[#f7f0e5]">Your name means<br /><em className="gold-text font-normal">moonlight.</em></h2>
-            <p className="mt-7 font-display text-xl italic text-[#c7bacb] sm:text-2xl">Chandni. चाँदनी. Beautiful in every language.</p>
+            <h2 className="font-display text-[clamp(3rem,12vw,8.5rem)] leading-[0.88] tracking-[-0.045em] text-[#f7f0e5] [text-shadow:0_2px_24px_rgba(8,6,18,.65)]">Your name means<br /><em className="gold-text font-normal [text-shadow:none]">moonlight.</em></h2>
+            <p className="mt-7 font-display text-xl italic text-[#d4c8d8] drop-shadow-[0_2px_10px_rgba(8,6,18,.8)] sm:text-2xl">Chandni. चाँदनी. Beautiful in every language.</p>
           </div>
         </motion.div>
 
         <motion.div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={reduce ? { opacity: 0 } : { opacity: secondOpacity, scale: secondScale }}>
-          <div className="max-w-4xl rounded-[2rem] border border-white/[0.04] bg-[#100e1d]/55 px-5 py-8 shadow-[0_20px_80px_rgba(0,0,0,.12)] backdrop-blur-[5px] sm:px-8">
+          <div className="max-w-4xl rounded-[2rem] border border-white/[0.05] bg-[#100e1d]/75 px-5 py-8 shadow-[0_20px_80px_rgba(0,0,0,.25)] backdrop-blur-md sm:px-8">
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">And honestly, it makes sense</p>
             <h2 className="text-balance font-display text-[clamp(3rem,10vw,7rem)] leading-[0.95] tracking-[-0.035em] text-[#fff6e5]">You make ordinary things feel a little more <em className="font-normal text-[#e0b4bd]">magical.</em></h2>
           </div>
         </motion.div>
 
         <motion.div className="absolute inset-0 flex items-center justify-center px-6" style={reduce ? { opacity: 1 } : { opacity: thirdOpacity, y: thirdY }}>
-          <div className="max-w-2xl rounded-[2rem] bg-[#100e1d]/45 px-5 py-7 text-center backdrop-blur-[3px] sm:px-8 md:mr-[32%]">
+          <div className="max-w-2xl rounded-[2rem] bg-[#100e1d]/70 px-5 py-7 text-center backdrop-blur-sm sm:px-8 md:mr-[32%]">
             <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">But here is my favourite part</p>
-            <h2 className="text-balance font-display text-[clamp(3.2rem,9vw,6.8rem)] leading-[0.92] tracking-[-0.04em] text-[#f7f0e5]">Even on dark days, you find a way to bring <em className="gold-text font-normal">light.</em></h2>
+            <h2 className="text-balance font-display text-[clamp(2.6rem,8.4vw,6.8rem)] leading-[0.96] tracking-[-0.04em] text-[#f7f0e5]">Even on dark days, you find a way to bring <em className="gold-text font-normal">light.</em></h2>
             <p className="mx-auto mt-6 max-w-md text-sm leading-7 text-[#bfb4c5]">For others. For me. Sometimes even when you are running low on your own. I hope this little corner of the internet gives some of that light back to you.</p>
           </div>
         </motion.div>
@@ -185,9 +187,9 @@ export function LittleMoments() {
               transition={{ duration: 0.8, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
               className={`group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border p-7 sm:p-9 ${index % 3 === 0 ? "border-[#9d774b]/20 bg-[#f8f1e7]" : index % 3 === 1 ? "border-[#8c6470]/15 bg-[#e6d5d3]" : "border-[#9d774b]/20 bg-[#e5ddd0]"}`}
             >
-              <span className="absolute -right-3 -top-10 font-display text-[10rem] leading-none text-[#6d5060]/[0.065] transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110">{moment.number}</span>
+              <span className="absolute right-6 top-5 font-display text-[4.6rem] italic leading-none tracking-[-0.03em] text-[#6d5060]/[0.13] transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-105 sm:text-[5.4rem]">{moment.number}</span>
               <div className="relative flex h-full flex-col">
-                <div className="mb-10 h-px w-10 bg-[#9d774b]/50 transition-all duration-500 group-hover:w-20" />
+                <div className="mb-10 h-px w-10 origin-left bg-[#9d774b]/50 transition-transform duration-500 group-hover:scale-x-[1.9]" />
                 <h3 className="max-w-xs font-display text-[2rem] leading-[1.02] text-[#342735] sm:text-4xl">{moment.title}</h3>
                 <p className="mt-5 max-w-md text-[13px] leading-6 text-[#6c5c66]">{moment.text}</p>
               </div>

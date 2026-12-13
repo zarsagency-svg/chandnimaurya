@@ -74,7 +74,7 @@ export default function WishStudio() {
   return (
     <section id="wishes" className="relative overflow-hidden bg-[#111322] px-5 py-24 sm:px-8 sm:py-32">
       <StarField count={46} className="opacity-55" />
-      <div className="absolute left-1/2 top-40 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[#647995]/10 blur-[120px]" />
+      <div className="absolute left-1/2 top-40 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[#647995]/10 blur-3xl" />
       <div className="relative mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="A wish, just from you"
@@ -89,7 +89,7 @@ export default function WishStudio() {
             whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8 }}
-            className="glass-night rounded-[1.8rem] p-5 sm:p-8"
+            className="glass-night rounded-[1.8rem] bg-white/[0.03] p-5 shadow-[0_24px_70px_rgba(0,0,0,.25)] sm:p-8"
           >
             <fieldset>
               <legend className="mb-4 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#d7b775]">What should this wish carry?</legend>

@@ -18,7 +18,7 @@ export default function Constellation() {
   return (
     <section id="reasons" className="relative overflow-hidden bg-[#100e1d] px-5 py-24 sm:px-8 sm:py-32">
       <StarField count={36} className="opacity-40" />
-      <div className="absolute left-1/2 top-24 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#6e4b7c]/10 blur-[100px]" />
+      <div className="absolute left-1/2 top-24 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#6e4b7c]/10 blur-3xl" />
       <div className="relative mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="The Chandni constellation"
@@ -26,7 +26,7 @@ export default function Constellation() {
           description="Tap each glowing star. I hid something in every one of them—and yes, you absolutely have to find all six."
         />
 
-        <div className="relative mx-auto mt-10 h-[390px] max-w-3xl sm:h-[480px]">
+        <div className="relative mx-auto mt-10 h-[430px] max-w-3xl sm:h-[480px]">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 88" preserveAspectRatio="none" aria-hidden="true">
             <motion.path
               d="M17 25L48 14L79 28L65 56L87 76M65 56L31 59L17 25M31 59L48 14"
@@ -73,7 +73,7 @@ export default function Constellation() {
               </motion.button>
             );
           })}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center">
+          <div className="absolute -bottom-14 left-1/2 w-max -translate-x-1/2 text-center">
             <p className="text-[9px] uppercase tracking-[0.25em] text-[#d7b775]/65">{found.size} of 6 little truths found</p>
             <div className="mt-3 flex justify-center gap-2">
               {starReasons.map((star) => <span key={star.id} className={`h-1 rounded-full transition-all duration-500 ${found.has(star.id) ? "w-5 bg-[#d7b775]" : "w-1 bg-white/20"}`} />)}
@@ -81,7 +81,7 @@ export default function Constellation() {
           </div>
         </div>
 
-        <div className="mx-auto min-h-[265px] max-w-2xl">
+        <div className="mx-auto mt-4 min-h-[265px] max-w-2xl">
           <AnimatePresence mode="wait">
             {active ? (
               <motion.article

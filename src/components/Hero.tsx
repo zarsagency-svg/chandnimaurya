@@ -11,8 +11,8 @@ export default function Hero({ opened }: { opened: boolean }) {
   const [taps, setTaps] = useState(0);
   const [secretOpen, setSecretOpen] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.28]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -110]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
   const shade = useTransform(scrollYProgress, [0, 1], [0.18, 0.72]);
@@ -48,14 +48,30 @@ export default function Hero({ opened }: { opened: boolean }) {
   return (
     <section ref={ref} className="relative h-[125svh] bg-[#100e1d]" aria-label="A moonlit surprise for Chandni Maurya">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <motion.div className="absolute -inset-[7%]" style={reduce ? undefined : { y: imageY, scale: imageScale }}>
+        <motion.div className="absolute -inset-[6%]" style={reduce ? undefined : { y: imageY, scale: imageScale }}>
+          {/* Mobile: tall screens crop the painting gracefully. Desktop: show the
+              whole arch so the moon and lanterns stay visible (and tappable). */}
+          <div className="absolute inset-0 hidden md:block" aria-hidden="true">
+            <img
+              src="/images/chandni-moonlight.jpg"
+              alt=""
+              className="h-full w-full scale-110 object-cover opacity-60 blur-3xl brightness-[0.55] saturate-[0.85]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b0916]/70 via-[#100e1d]/35 to-[#100e1d]/85" />
+          </div>
           <motion.img
             src="/images/chandni-moonlight.jpg"
             alt="A golden full moon above an Indian palace, with glowing diyas and flowers"
-            className="h-full w-full object-cover object-[50%_42%]"
-            initial={reduce ? false : { scale: 1.16, filter: "brightness(.45) saturate(.65)" }}
-            animate={opened ? { scale: 1, filter: "brightness(.82) saturate(.88)" } : undefined}
-            transition={{ duration: 2.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative h-full w-full object-cover object-[50%_42%] md:object-contain"
+            initial={reduce ? false : { scale: 1.06 }}
+            animate={opened ? { scale: 1 } : undefined}
+            transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.div
+            className="absolute inset-0 bg-[#0c0a18]"
+            initial={reduce ? false : { opacity: 0.6 }}
+            animate={opened ? { opacity: 0 } : undefined}
+            transition={{ duration: 1.8, ease: "easeOut" }}
           />
         </motion.div>
         <motion.div className="absolute inset-0 bg-[#0c0a18]" style={reduce ? { opacity: 0.3 } : { opacity: shade }} />
@@ -66,7 +82,7 @@ export default function Hero({ opened }: { opened: boolean }) {
         <button
           ref={moonButtonRef}
           onClick={touchMoon}
-          className="group absolute left-1/2 top-[8%] z-10 h-[22vw] max-h-40 min-h-24 w-[22vw] min-w-24 max-w-40 -translate-x-1/2 rounded-full"
+          className="group absolute left-1/2 top-[13%] z-10 h-[34vw] max-h-52 min-h-28 w-[34vw] min-w-28 max-w-56 -translate-x-1/2 rounded-full"
           aria-label="Touch the moon—there may be a secret"
         >
           <motion.span
