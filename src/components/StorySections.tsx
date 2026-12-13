@@ -86,78 +86,73 @@ export function MoonlightMeaning() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const moonX = useTransform(scrollYProgress, [0, 0.5, 1], ["-42%", "0%", "48%"]);
-  const moonY = useTransform(scrollYProgress, [0, 0.5, 1], ["18%", "-4%", "-22%"]);
-  const moonScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.7, 1.55, 0.85]);
-  const moonRotate = useTransform(scrollYProgress, [0, 1], [-12, 18]);
-  const firstOpacity = useTransform(scrollYProgress, [0, 0.2, 0.32], [1, 1, 0]);
-  const firstY = useTransform(scrollYProgress, [0, 0.32], [0, -60]);
-  const secondOpacity = useTransform(scrollYProgress, [0.28, 0.42, 0.57, 0.67], [0, 1, 1, 0]);
-  const secondScale = useTransform(scrollYProgress, [0.28, 0.67], [0.86, 1.05]);
-  const thirdOpacity = useTransform(scrollYProgress, [0.64, 0.79, 1], [0, 1, 1]);
-  const thirdY = useTransform(scrollYProgress, [0.64, 1], [55, -10]);
-  const orbitRotate = useTransform(scrollYProgress, [0, 1], [0, 210]);
-  const bg = useTransform(scrollYProgress, [0, 0.52, 1], ["#100e1d", "#1b1427", "#121322"]);
+
+  // The moon sits beside the copy on desktop and above it on mobile — either
+  // way it never travels behind the words, so text stays crisp and readable.
+  const moonRotate = useTransform(scrollYProgress, [0, 1], [-8, 14]);
+  const moonFloat = useTransform(scrollYProgress, [0, 0.5, 1], ["0%", "-6%", "-2%"]);
+  const haloOpacity = useTransform(scrollYProgress, [0, 0.4, 1], [0.5, 0.85, 0.6]);
+  const firstOpacity = useTransform(scrollYProgress, [0, 0.2, 0.3], [1, 1, 0]);
+  const secondOpacity = useTransform(scrollYProgress, [0.26, 0.4, 0.58, 0.68], [0, 1, 1, 0]);
+  const thirdOpacity = useTransform(scrollYProgress, [0.62, 0.78, 1], [0, 1, 1]);
+  const bg = useTransform(scrollYProgress, [0, 0.52, 1], ["#100e1d", "#1a1428", "#121322"]);
 
   return (
-    <section ref={ref} id="moonlight" className="relative h-[300svh]" aria-label="The meaning of Chandni">
-      <motion.div className="sticky top-0 h-[100svh] overflow-hidden" style={reduce ? { backgroundColor: "#151122" } : { backgroundColor: bg }}>
-        <StarField count={42} className="opacity-70" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(173,133,91,.07),transparent_65%)]" />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <motion.div
-          className="relative h-[46vw] max-h-[520px] min-h-[250px] w-[46vw] max-w-[520px] min-w-[250px]"
-          style={reduce ? { x: 0, y: 0, scale: 1.05 } : { x: moonX, y: moonY, scale: moonScale, rotate: moonRotate }}
-        >
-          <div className="absolute -inset-[22%] rounded-full bg-[#ecd9a1]/10 blur-2xl" />
-          <div className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff5d5_0%,#e7d6aa_38%,#c4ad84_72%,#89785f_100%)] shadow-[inset_-25px_-20px_45px_rgba(75,58,49,.35),0_0_80px_rgba(237,216,161,.22)]">
-            <span className="absolute left-[15%] top-[25%] h-[15%] w-[20%] rounded-full bg-[#9b896d]/15 blur-[2px]" />
-            <span className="absolute bottom-[20%] left-[35%] h-[22%] w-[25%] rounded-full bg-[#9b896d]/15 blur-[3px]" />
-            <span className="absolute right-[16%] top-[18%] h-[11%] w-[14%] rounded-full border border-[#9b896d]/15" />
-            <span className="absolute right-[24%] top-[48%] h-[8%] w-[9%] rounded-full bg-[#fff8e0]/20" />
+    <section ref={ref} id="moonlight" className="relative h-[260svh]" aria-label="The meaning of Chandni">
+      <motion.div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-5 pt-20 pb-14 sm:px-8" style={reduce ? { backgroundColor: "#151122" } : { backgroundColor: bg }}>
+        <StarField count={38} className="opacity-60" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(173,133,91,.10),transparent_60%)]" aria-hidden="true" />
+
+        <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-7 sm:gap-9 lg:flex-row lg:justify-between lg:gap-14">
+          {/* MOON — a painted orb with craters, halo and orbit ring, always clear of the words */}
+          <div className="relative shrink-0" aria-hidden="true">
+            <motion.div
+              className="relative h-[38vw] max-h-44 min-h-28 w-[38vw] max-w-44 min-w-28 sm:h-56 sm:w-56 lg:h-72 lg:w-72 lg:max-h-none lg:max-w-none"
+              style={reduce ? undefined : { rotate: moonRotate, y: moonFloat }}
+            >
+              <motion.div className="absolute -inset-[28%] rounded-full bg-[#f0d9a2] blur-2xl" style={reduce ? { opacity: 0.35 } : { opacity: haloOpacity }} />
+              <div className="absolute -inset-[14%] rounded-full border border-dashed border-[#d7b775]/25" />
+              <div className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_36%_30%,#fdf3d2_0%,#ecd9ab_42%,#c9b184_74%,#98866a_100%)] shadow-[inset_-18px_-14px_36px_rgba(78,60,50,.35),0_0_70px_rgba(240,217,162,.28)]">
+                <span className="absolute left-[18%] top-[26%] h-[16%] w-[21%] rounded-full bg-[#9b896d]/20 blur-[1px]" />
+                <span className="absolute bottom-[22%] left-[38%] h-[20%] w-[24%] rounded-full bg-[#9b896d]/18 blur-[2px]" />
+                <span className="absolute right-[18%] top-[20%] h-[10%] w-[13%] rounded-full border border-[#9b896d]/25" />
+                <span className="absolute right-[26%] top-[50%] h-[7%] w-[8%] rounded-full bg-[#fff8e0]/25" />
+                <span className="absolute bottom-[8%] right-[30%] h-[9%] w-[12%] rounded-full bg-[#8f7d63]/15" />
+              </div>
+            </motion.div>
+            <span className="absolute left-1/2 top-full mt-4 w-max -translate-x-1/2 text-[8px] uppercase tracking-[0.3em] text-[#d7b775]/60">चाँदनी · moonlight</span>
           </div>
-        </motion.div>
+
+          {/* COPY — stacked panels cross-fade as you scroll; only one is visible at a time */}
+          <div className="relative min-h-[340px] w-full max-w-xl lg:min-h-[330px]">
+            <motion.div className="absolute inset-0 flex flex-col justify-center text-center lg:text-left" style={reduce ? { opacity: 1 } : { opacity: firstOpacity }}>
+              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">A small truth about your name</p>
+              <h2 className="font-display text-[clamp(2.6rem,10vw,4.6rem)] leading-[0.92] tracking-[-0.035em] text-[#f7f0e5]">
+                Your name means<br /><em className="gold-text font-normal">moonlight.</em>
+              </h2>
+              <p className="mt-4 font-display text-lg italic leading-7 text-[#c9bdd0] sm:text-xl">Chandni. चाँदनी.<br className="sm:hidden" /> Beautiful in every language.</p>
+            </motion.div>
+
+            <motion.div className="absolute inset-0 flex flex-col justify-center text-center lg:text-left" style={reduce ? { opacity: 0 } : { opacity: secondOpacity }}>
+              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">And honestly, it makes sense</p>
+              <h2 className="font-display text-[clamp(2.1rem,8vw,3.6rem)] leading-[1.02] tracking-[-0.03em] text-[#fff6e5]">
+                You make ordinary things feel a little more <em className="font-normal text-[#e0b4bd]">magical.</em>
+              </h2>
+            </motion.div>
+
+            <motion.div className="absolute inset-0 flex flex-col justify-center text-center lg:text-left" style={reduce ? { opacity: 0 } : { opacity: thirdOpacity }}>
+              <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">But here is my favourite part</p>
+              <h2 className="font-display text-[clamp(2.1rem,8vw,3.6rem)] leading-[1.02] tracking-[-0.03em] text-[#f7f0e5]">
+                Even on dark days, you find a way to bring <em className="gold-text font-normal">light.</em>
+              </h2>
+              <p className="mx-auto mt-4 max-w-md text-[13px] leading-6 text-[#bdb3c6] sm:text-sm sm:leading-7 lg:mx-0">
+                For others. For me. Sometimes even when you are running low on your own. I hope this little corner of the internet gives some of that light back to you.
+              </p>
+            </motion.div>
+          </div>
         </div>
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <motion.svg
-          className="h-[82vw] max-h-[760px] w-[82vw] max-w-[760px] opacity-25"
-          style={reduce ? undefined : { rotate: orbitRotate }}
-          viewBox="0 0 600 600"
-          fill="none"
-          aria-hidden="true"
-        >
-          <ellipse cx="300" cy="300" rx="285" ry="185" stroke="#d7b775" strokeWidth=".7" strokeDasharray="3 9" />
-          <circle cx="63" cy="188" r="4" fill="#efd89b" />
-          <circle cx="505" cy="445" r="3" fill="#c78e9d" />
-        </motion.svg>
-        </div>
 
-        <motion.div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={reduce ? { opacity: 0 } : { opacity: firstOpacity, y: firstY }}>
-          <div className="relative max-w-3xl">
-            {/* Soft halo behind the copy so the giant moon never swallows the words. */}
-            <div className="pointer-events-none absolute -inset-x-8 -inset-y-12 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(12,10,24,.82),rgba(12,10,24,.45)_62%,transparent)] blur-md" aria-hidden="true" />
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">A small truth about your name</p>
-            <h2 className="font-display text-[clamp(3rem,12vw,8.5rem)] leading-[0.88] tracking-[-0.045em] text-[#f7f0e5] [text-shadow:0_2px_24px_rgba(8,6,18,.65)]">Your name means<br /><em className="gold-text font-normal [text-shadow:none]">moonlight.</em></h2>
-            <p className="mt-7 font-display text-xl italic text-[#d4c8d8] drop-shadow-[0_2px_10px_rgba(8,6,18,.8)] sm:text-2xl">Chandni. चाँदनी. Beautiful in every language.</p>
-          </div>
-        </motion.div>
-
-        <motion.div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={reduce ? { opacity: 0 } : { opacity: secondOpacity, scale: secondScale }}>
-          <div className="max-w-4xl rounded-[2rem] border border-white/[0.05] bg-[#100e1d]/75 px-5 py-8 shadow-[0_20px_80px_rgba(0,0,0,.25)] backdrop-blur-md sm:px-8">
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">And honestly, it makes sense</p>
-            <h2 className="text-balance font-display text-[clamp(3rem,10vw,7rem)] leading-[0.95] tracking-[-0.035em] text-[#fff6e5]">You make ordinary things feel a little more <em className="font-normal text-[#e0b4bd]">magical.</em></h2>
-          </div>
-        </motion.div>
-
-        <motion.div className="absolute inset-0 flex items-center justify-center px-6" style={reduce ? { opacity: 1 } : { opacity: thirdOpacity, y: thirdY }}>
-          <div className="max-w-2xl rounded-[2rem] bg-[#100e1d]/70 px-5 py-7 text-center backdrop-blur-sm sm:px-8 md:mr-[32%]">
-            <p className="mb-5 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#d7b775]">But here is my favourite part</p>
-            <h2 className="text-balance font-display text-[clamp(2.6rem,8.4vw,6.8rem)] leading-[0.96] tracking-[-0.04em] text-[#f7f0e5]">Even on dark days, you find a way to bring <em className="gold-text font-normal">light.</em></h2>
-            <p className="mx-auto mt-6 max-w-md text-sm leading-7 text-[#bfb4c5]">For others. For me. Sometimes even when you are running low on your own. I hope this little corner of the internet gives some of that light back to you.</p>
-          </div>
-        </motion.div>
-
-        <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-3 text-[8px] uppercase tracking-[0.25em] text-[#d7b775]/55">
+        <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-3 text-[8px] uppercase tracking-[0.25em] text-[#d7b775]/55">
           <span>Name</span><span className="h-px w-5 bg-[#d7b775]/25" /><span>Light</span><span className="h-px w-5 bg-[#d7b775]/25" /><span>You</span>
         </div>
       </motion.div>

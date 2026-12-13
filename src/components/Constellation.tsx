@@ -26,7 +26,7 @@ export default function Constellation() {
           description="Tap each glowing star. I hid something in every one of them—and yes, you absolutely have to find all six."
         />
 
-        <div className="relative mx-auto mt-10 h-[430px] max-w-3xl sm:h-[480px]">
+        <div className="relative mx-auto mt-8 h-[340px] max-w-3xl sm:mt-10 sm:h-[480px]">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 88" preserveAspectRatio="none" aria-hidden="true">
             <motion.path
               d="M17 25L48 14L79 28L65 56L87 76M65 56L31 59L17 25M31 59L48 14"
@@ -73,11 +73,12 @@ export default function Constellation() {
               </motion.button>
             );
           })}
-          <div className="absolute -bottom-14 left-1/2 w-max -translate-x-1/2 text-center">
-            <p className="text-[9px] uppercase tracking-[0.25em] text-[#d7b775]/65">{found.size} of 6 little truths found</p>
-            <div className="mt-3 flex justify-center gap-2">
-              {starReasons.map((star) => <span key={star.id} className={`h-1 rounded-full transition-all duration-500 ${found.has(star.id) ? "w-5 bg-[#d7b775]" : "w-1 bg-white/20"}`} />)}
-            </div>
+        </div>
+
+        <div className="mt-2 text-center sm:mt-3">
+          <p className="text-[9px] uppercase tracking-[0.25em] text-[#d7b775]/65">{found.size} of 6 little truths found</p>
+          <div className="mt-3 flex justify-center gap-2">
+            {starReasons.map((star) => <span key={star.id} className={`h-1 rounded-full transition-all duration-500 ${found.has(star.id) ? "w-5 bg-[#d7b775]" : "w-1 bg-white/20"}`} />)}
           </div>
         </div>
 
@@ -109,7 +110,7 @@ export default function Constellation() {
           </AnimatePresence>
           <AnimatePresence>
             {found.size === 6 && (
-              <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-5 text-center font-display text-xl italic text-[#e2c98f]">
+              <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mt-6 text-center font-display text-xl italic leading-8 text-[#e2c98f]">
                 All six found. The seventh truth? There will always be more reasons than stars.
               </motion.p>
             )}
